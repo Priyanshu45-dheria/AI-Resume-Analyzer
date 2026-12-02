@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <a class="brand" href="/">AI Resume Analyzer</a>
+    <nav>
+        <a href="/">Analyze</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="eyebrow">ANALYSIS COMPLETE</p>
+        <h1>Resume Analysis</h1>
+        <p>{{ result.filename }}</p>
+    </section>
+
+    <section class="score-card panel">
+        <div>
+            <span class="muted">Estimated Match Score</span>
+            <div class="score">
+                {{ result.score }}<small>/100</small>
+            </div>
+        </div>
+
+        <div class="meter">
+            <div style="width: {{ result.score }}%"></div>
+        </div>
+
+        <p class="hint">
+            Based on job-skill overlap and text similarity.
+            Not an official ATS score.
+        </p>
+    </section>
+
+    <section class="grid">
+
+        <div class="panel">
+            <h2>Skills Found in Resume</h2>
+            {% if result.resume_skills %}
+                <div class="tags">
+                    {% for skill in result.resume_skills %}
+                        <span>{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No listed skills detected.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Matched Skills</h2>
+            {% if result.matched_skills %}
+                <div class="tags good">
+                    {% for skill in result.matched_skills %}
+                        <span>{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No matching skills detected.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Missing Skills</h2>
+            {% if result.missing_skills %}
+                <div class="tags warn">
+                    {% for skill in result.missing_skills %}
+                        <span>{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No missing skills detected.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Resume Details</h2>
+            <p><b>Word Count:</b> {{ result.word_count }}</p>
+            <p><b>Analyzed:</b> {{ result.created_at }}</p>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Improvement Suggestions</h2>
+        <ul>
+            {% for item in result.suggestions %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <a class="button secondary" href="/">Analyze Another Resume</a>
+    <a class="button secondary" href="/history">View History</a>
+
+</main>
+</body>
+</html>

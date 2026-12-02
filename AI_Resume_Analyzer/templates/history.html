@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <a class="brand" href="/">AI Resume Analyzer</a>
+    <nav>
+        <a href="/">Analyze</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="eyebrow">SAVED RECORDS</p>
+        <h1>Analysis History</h1>
+        <p>Your latest 20 resume analyses.</p>
+    </section>
+
+    <section class="panel">
+
+        {% if records %}
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resume</th>
+                        <th>Match Score</th>
+                        <th>Date</th>
+                        <th>Matched Skills</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.filename }}</td>
+                        <td>{{ record.score }}/100</td>
+                        <td>{{ record.created_at }}</td>
+                        <td>{{ record.matched_skills|join(", ") }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+            <p>No analysis history found.</p>
+            <p>Analyze your first resume to see your history here.</p>
+        {% endif %}
+
+    </section>
+
+    <a class="button secondary" href="/">Analyze Another Resume</a>
+
+</main>
+</body>
+</html>

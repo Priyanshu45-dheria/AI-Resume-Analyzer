@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <a class="brand" href="/">AI Resume Analyzer</a>
+
+    <nav>
+        <span class="welcome">Hi, {{ username }}!</span>
+        <a href="/">Analyze</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="eyebrow">SMART CAREER TOOL</p>
+        <h1>Analyze Your Resume with AI</h1>
+        <p>Upload your resume and compare it with a job description.</p>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="alert">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form class="panel" method="POST" enctype="multipart/form-data">
+
+        <h2>Resume Analysis</h2>
+
+        <label for="resume">Upload Resume (PDF)</label>
+        <input
+            id="resume"
+            type="file"
+            name="resume"
+            accept=".pdf,application/pdf"
+            required
+        >
+
+        <label for="job_description">Job Description</label>
+        <textarea
+            id="job_description"
+            name="job_description"
+            rows="9"
+            placeholder="Enter job description here..."
+            required
+        ></textarea>
+
+        <button type="submit">Analyze Resume</button>
+
+        <p class="hint">
+            Maximum file size: 5 MB. PDF files only.
+            Scanned PDFs can also be processed using OCR.
+        </p>
+
+    </form>
+
+    <p class="disclaimer">
+        This is an educational project. The match score is an estimate,
+        not an official hiring decision.
+    </p>
+
+</main>
+
+</body>
+</html>
